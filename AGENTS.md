@@ -8,3 +8,6 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep StockSense AI on relative `/api` contracts so the React frontend reuses the unchanged FastAPI trading backend.
+- Keep live trading locked until the backend exposes a broker connection and valid-session check, preventing paper actions from reaching live markets.
