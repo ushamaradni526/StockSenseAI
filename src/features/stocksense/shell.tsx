@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Activity, Bell, Bot, ChartNoAxesCombined, ChevronDown, CircleUserRound, Crown, Gauge, LayoutDashboard, Link2, Menu, NotebookTabs, Search, Settings, ShieldCheck, WalletCards, X } from "lucide-react";
+import { Activity, Bell, Bot, Brain, ChartNoAxesCombined, ChevronDown, CircleUserRound, Crown, Gauge, LayoutDashboard, Link2, Menu, NotebookTabs, Search, Settings, ShieldCheck, WalletCards, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -7,7 +7,7 @@ import { useStockSense } from "./app-context";
 import { useState, type ReactNode } from "react";
 
 const nav=[
- {to:"/",label:"Dashboard",icon:LayoutDashboard},{to:"/signals",label:"AI Signals",icon:Bot},{to:"/watchlist",label:"Watchlist",icon:Search},{to:"/paper-trading",label:"Paper Trading",icon:WalletCards},{to:"/journal",label:"Journal",icon:NotebookTabs},{to:"/performance",label:"Performance",icon:ChartNoAxesCombined},{to:"/plans",label:"Pass Plans",icon:Crown},{to:"/alerts-brokers",label:"Alerts & Brokers",icon:Link2},{to:"/settings",label:"Settings",icon:Settings},{to:"/profile",label:"Profile",icon:CircleUserRound},
+ {to:"/",label:"Dashboard",icon:LayoutDashboard},{to:"/signals",label:"AI Signals",icon:Bot},{to:"/watchlist",label:"Watchlist",icon:Search},{to:"/paper-trading",label:"Paper Trading",icon:WalletCards},{to:"/journal",label:"Journal",icon:NotebookTabs},{to:"/performance",label:"Performance",icon:ChartNoAxesCombined},{to:"/risk-coach",label:"AI Risk Coach",icon:Brain},{to:"/plans",label:"Pass Plans",icon:Crown},{to:"/alerts-brokers",label:"Alerts & Brokers",icon:Link2},{to:"/settings",label:"Settings",icon:Settings},{to:"/profile",label:"Profile",icon:CircleUserRound},
 ] as const;
 function Brand({compact=false}:{compact?:boolean}){return <Link to="/" className="flex min-w-0 items-center gap-2.5"><span className="grid size-9 shrink-0 place-items-center rounded-md border border-terminal-line bg-terminal-soft text-market shadow-glow"><ChartNoAxesCombined className="size-5"/></span>{!compact&&<span className="min-w-0"><strong className="block truncate text-[15px] font-bold text-foreground">StockSense AI</strong><small className="block truncate text-[10px] text-muted-foreground">Smarter Trades. Better Decisions.</small></span>}</Link>}
 function NavItems({close}:{close?:()=>void}){const path=useRouterState({select:s=>s.location.pathname});return <nav className="space-y-1">{nav.map(({to,label,icon:Icon})=><Button asChild variant="ghost" key={to} className={`h-11 w-full justify-start gap-3 px-3 ${path===to?"bg-primary/18 text-primary":"text-muted-foreground"}`}><Link to={to} onClick={close}><Icon className="size-4"/><span>{label}</span></Link></Button>)}</nav>}
