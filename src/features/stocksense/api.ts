@@ -18,7 +18,7 @@ export type User = { google_id:string; email:string; name:string; picture?:strin
 export type Trial = { has_pass?:boolean; active_pass?:string; trial_active?:boolean; days_left?:number };
 export type Saas = { pricing_plans:Array<{id:string;name:string;duration:string;price:number;daily_cost:string;tag:string;features:string[]}>; broker_partners:Array<{name:string;logo:string;badge:string;referral_url:string;description:string}>; performance:{win_rate:string;total_trades:number;net_pnl:number;active_guards:number;guards_status:string}; trial_status:{days_remaining:number;message:string} };
 
-export const API_BASE=((import.meta.env.VITE_API_BASE_URL as string|undefined)||"").replace(/\/+$/,"");
+export const API_BASE=((import.meta.env["VITE_API_BASE_URL"] as string|undefined)||"").replace(/\/+$/,"");
 export const apiUrl=(path:string)=>`${API_BASE}${path}`;
 async function json<T>(path:string, init?:RequestInit):Promise<T>{
   const response=await fetch(apiUrl(path),{...init,headers:{"Content-Type":"application/json",...(init?.headers||{})}});
