@@ -6,4 +6,4 @@
 - [x] Apply dark trading-terminal design system and route metadata
 - [x] Validate interactions and responsive widths with no page overflow
 - [x] Confirm no backend files were changed
-- [ ] Fix 'Request failed (404)' errors
+- [x] Fix 404 errors (app now targets configurable backend address; needs deployed FastAPI URL)

@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { toast } from "sonner";
-import { api, type NiftyStatus, type Portfolio, type Signal, type Trial, type User } from "./api";
+import { api, apiUrl, type NiftyStatus, type Portfolio, type Signal, type Trial, type User } from "./api";
 
 type Note={id:string;title:string;detail:string;kind:"info"|"success"|"warning";time:string;read:boolean};
 type Mode="paper"|"live";
