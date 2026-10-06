@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Activity, Bell, Bot, ChartNoAxesCombined, ChevronDown, CircleUserRound, Crown, Gauge, LayoutDashboard, Link2, Menu, NotebookTabs, Search, Settings, ShieldCheck, WalletCards, X } from "lucide-react";
+import { Activity, Bell, Bot, Brain, ChartNoAxesCombined, ChevronDown, CircleUserRound, Crown, Gauge, LayoutDashboard, Link2, Menu, NotebookTabs, Search, Settings, ShieldCheck, WalletCards, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";

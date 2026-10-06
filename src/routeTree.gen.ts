@@ -16,6 +16,7 @@ import { Route as PaperTradingRouteImport } from './routes/paper-trading'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RiskCoachRouteImport } from './routes/risk-coach'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
@@ -55,6 +56,11 @@ const ProfileRoute = ProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RiskCoachRoute = RiskCoachRouteImport.update({
+  id: '/risk-coach',
+  path: '/risk-coach',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SettingsRoute = SettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/risk-coach': typeof RiskCoachRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
   '/watchlist': typeof WatchlistRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/risk-coach': typeof RiskCoachRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
   '/watchlist': typeof WatchlistRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/risk-coach': typeof RiskCoachRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
   '/watchlist': typeof WatchlistRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/plans'
     | '/profile'
+    | '/risk-coach'
     | '/settings'
     | '/signals'
     | '/watchlist'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/plans'
     | '/profile'
+    | '/risk-coach'
     | '/settings'
     | '/signals'
     | '/watchlist'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/performance'
     | '/plans'
     | '/profile'
+    | '/risk-coach'
     | '/settings'
     | '/signals'
     | '/watchlist'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   PerformanceRoute: typeof PerformanceRoute
   PlansRoute: typeof PlansRoute
   ProfileRoute: typeof ProfileRoute
+  RiskCoachRoute: typeof RiskCoachRoute
   SettingsRoute: typeof SettingsRoute
   SignalsRoute: typeof SignalsRoute
   WatchlistRoute: typeof WatchlistRoute
@@ -211,6 +224,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProfileRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/risk-coach': {
+      id: '/risk-coach'
+      path: '/risk-coach'
+      fullPath: '/risk-coach'
+      preLoaderRoute: typeof RiskCoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/settings': {
       id: '/settings'
       path: '/settings'
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   PerformanceRoute: PerformanceRoute,
   PlansRoute: PlansRoute,
   ProfileRoute: ProfileRoute,
+  RiskCoachRoute: RiskCoachRoute,
   SettingsRoute: SettingsRoute,
   SignalsRoute: SignalsRoute,
   WatchlistRoute: WatchlistRoute,
