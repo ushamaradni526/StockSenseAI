@@ -17,11 +17,11 @@ export function AuthScreen() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault(); setNotice(null);
     const err: Record<string, string> = {};
-    if (tab === "register" && name.trim().length < 2) err.name = "Enter your full name.";
-    if (!emailOk(email)) err.email = "Enter a valid email address.";
+    if (tab === "register" && name.trim().length < 2) err["name"] = "Enter your full name.";
+    if (!emailOk(email)) err["email"] = "Enter a valid email address.";
     if (tab !== "forgot") {
-      if (password.length < 8) err.password = "Password must be at least 8 characters.";
-      if (tab === "register" && password !== confirm) err.confirm = "Passwords don't match.";
+      if (password.length < 8) err["password"] = "Password must be at least 8 characters.";
+      if (tab === "register" && password !== confirm) err["confirm"] = "Passwords don't match.";
     }
     setErrors(err);
     if (Object.keys(err).length) return;

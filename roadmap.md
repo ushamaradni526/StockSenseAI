@@ -7,3 +7,6 @@
 - [x] Validate interactions and responsive widths with no page overflow
 - [x] Confirm no backend files were changed
 - [x] Fix 404 errors (app now targets configurable backend address; needs deployed FastAPI URL)
+- [ ] Mock-data mode (no backend): mock api + mock auth, swappable via VITE_API_BASE_URL
+- [ ] Pages: Login, Register, Forgot Password routes; Portfolio; Stock Analysis; Scan History
+- [ ] Loading / error / empty states on new pages
