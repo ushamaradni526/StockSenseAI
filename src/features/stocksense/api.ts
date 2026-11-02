@@ -25,7 +25,7 @@ async function json<T>(path:string, init?:RequestInit):Promise<T>{
   if(!response.ok){ let message=response.status===404?"Trading server not connected — StockSense backend is unreachable.":`Request failed (${response.status})`; try{const body=await response.json(); message=body.detail||body.message||message}catch{} throw new Error(message)}
   return response.json() as Promise<T>;
 }
-export const api={
+const httpApi={
   nifty:()=>json<NiftyStatus>("/api/nifty-status"),
   stocks:(category="all")=>json<{stocks:Stock[];total:number}>(`/api/stocks?category=${category}`),
   budget:()=>json<{stocks:Stock[];total:number}>("/api/stocks/budget"),
@@ -43,3 +43,8 @@ export const api={
   close:(payload:{symbol:string;exit_price:number;exit_reason:string})=>json<{success:boolean;message?:string;pnl?:number}>("/api/paper/close",{method:"POST",body:JSON.stringify(payload)}),
   reset:()=>json<{message:string;balance:number}>("/api/paper/reset",{method:"POST"}),
 };
+
+import { mockApi } from "./mock";
+/** Mock data until VITE_API_BASE_URL is set (or VITE_USE_MOCK="false" for same-origin /api). */
+export const USE_MOCK = !API_BASE && import.meta.env["VITE_USE_MOCK"] !== "false";
+export const api: typeof httpApi = USE_MOCK ? (mockApi as unknown as typeof httpApi) : httpApi;
