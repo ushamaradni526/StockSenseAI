@@ -12,4 +12,5 @@
 - Keep StockSense AI on relative `/api` contracts so the React frontend reuses the unchanged FastAPI trading backend.
 - Keep live trading locked until the backend exposes a broker connection and valid-session check, preventing paper actions from reaching live markets.
 - AI Risk Coach uses a createServerFn (not /api) so it never collides with FastAPI proxy paths.
-- Backend base URL comes from VITE_API_BASE_URL (empty = same-origin /api) because the FastAPI server is hosted separately.
+- Data source: `api` in stocksense/api.ts uses mockApi (mock.ts) unless VITE_API_BASE_URL is set (or VITE_USE_MOCK="false"), so pages never change when a real backend is connected.
+- Auth goes only through stocksense/auth-service.ts (currently a browser-only mock) so a real auth system can replace it without touching UI.
