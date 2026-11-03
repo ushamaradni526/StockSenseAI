@@ -12,11 +12,14 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlertsBrokersRouteImport } from './routes/alerts-brokers'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as JournalRouteImport } from './routes/journal'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as PaperTradingRouteImport } from './routes/paper-trading'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PlansRouteImport } from './routes/plans'
 import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RiskCoachRouteImport } from './routes/risk-coach'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignalsRouteImport } from './routes/signals'
@@ -37,9 +40,19 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const JournalRoute = JournalRouteImport.update({
   id: '/journal',
   path: '/journal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PaperTradingRoute = PaperTradingRouteImport.update({
@@ -60,6 +73,11 @@ const PlansRoute = PlansRouteImport.update({
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RiskCoachRoute = RiskCoachRouteImport.update({
@@ -87,11 +105,14 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alerts-brokers': typeof AlertsBrokersRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
   '/paper-trading': typeof PaperTradingRoute
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/register': typeof RegisterRoute
   '/risk-coach': typeof RiskCoachRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
@@ -101,11 +122,14 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alerts-brokers': typeof AlertsBrokersRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
   '/paper-trading': typeof PaperTradingRoute
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/register': typeof RegisterRoute
   '/risk-coach': typeof RiskCoachRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
@@ -116,11 +140,14 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/alerts-brokers': typeof AlertsBrokersRoute
   '/dashboard': typeof DashboardRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/journal': typeof JournalRoute
+  '/login': typeof LoginRoute
   '/paper-trading': typeof PaperTradingRoute
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
   '/profile': typeof ProfileRoute
+  '/register': typeof RegisterRoute
   '/risk-coach': typeof RiskCoachRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
@@ -132,11 +159,14 @@ export interface FileRouteTypes {
     | '/'
     | '/alerts-brokers'
     | '/dashboard'
+    | '/forgot-password'
     | '/journal'
+    | '/login'
     | '/paper-trading'
     | '/performance'
     | '/plans'
     | '/profile'
+    | '/register'
     | '/risk-coach'
     | '/settings'
     | '/signals'
@@ -146,11 +176,14 @@ export interface FileRouteTypes {
     | '/'
     | '/alerts-brokers'
     | '/dashboard'
+    | '/forgot-password'
     | '/journal'
+    | '/login'
     | '/paper-trading'
     | '/performance'
     | '/plans'
     | '/profile'
+    | '/register'
     | '/risk-coach'
     | '/settings'
     | '/signals'
@@ -160,11 +193,14 @@ export interface FileRouteTypes {
     | '/'
     | '/alerts-brokers'
     | '/dashboard'
+    | '/forgot-password'
     | '/journal'
+    | '/login'
     | '/paper-trading'
     | '/performance'
     | '/plans'
     | '/profile'
+    | '/register'
     | '/risk-coach'
     | '/settings'
     | '/signals'
@@ -175,11 +211,14 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertsBrokersRoute: typeof AlertsBrokersRoute
   DashboardRoute: typeof DashboardRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   JournalRoute: typeof JournalRoute
+  LoginRoute: typeof LoginRoute
   PaperTradingRoute: typeof PaperTradingRoute
   PerformanceRoute: typeof PerformanceRoute
   PlansRoute: typeof PlansRoute
   ProfileRoute: typeof ProfileRoute
+  RegisterRoute: typeof RegisterRoute
   RiskCoachRoute: typeof RiskCoachRoute
   SettingsRoute: typeof SettingsRoute
   SignalsRoute: typeof SignalsRoute
@@ -209,11 +248,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/journal': {
       id: '/journal'
       path: '/journal'
       fullPath: '/journal'
       preLoaderRoute: typeof JournalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/paper-trading': {
@@ -242,6 +295,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/profile'
       preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/risk-coach': {
@@ -279,11 +339,14 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertsBrokersRoute: AlertsBrokersRoute,
   DashboardRoute: DashboardRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   JournalRoute: JournalRoute,
+  LoginRoute: LoginRoute,
   PaperTradingRoute: PaperTradingRoute,
   PerformanceRoute: PerformanceRoute,
   PlansRoute: PlansRoute,
   ProfileRoute: ProfileRoute,
+  RegisterRoute: RegisterRoute,
   RiskCoachRoute: RiskCoachRoute,
   SettingsRoute: SettingsRoute,
   SignalsRoute: SignalsRoute,
