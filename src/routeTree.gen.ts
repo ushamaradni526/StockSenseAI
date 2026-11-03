@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AlertsBrokersRouteImport } from './routes/alerts-brokers'
+import { Route as AnalysisRouteImport } from './routes/analysis'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as JournalRouteImport } from './routes/journal'
@@ -18,9 +19,11 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as PaperTradingRouteImport } from './routes/paper-trading'
 import { Route as PerformanceRouteImport } from './routes/performance'
 import { Route as PlansRouteImport } from './routes/plans'
+import { Route as PortfolioRouteImport } from './routes/portfolio'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as RiskCoachRouteImport } from './routes/risk-coach'
+import { Route as ScanHistoryRouteImport } from './routes/scan-history'
 import { Route as SettingsRouteImport } from './routes/settings'
 import { Route as SignalsRouteImport } from './routes/signals'
 import { Route as WatchlistRouteImport } from './routes/watchlist'
@@ -33,6 +36,11 @@ const IndexRoute = IndexRouteImport.update({
 const AlertsBrokersRoute = AlertsBrokersRouteImport.update({
   id: '/alerts-brokers',
   path: '/alerts-brokers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AnalysisRoute = AnalysisRouteImport.update({
+  id: '/analysis',
+  path: '/analysis',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardRoute = DashboardRouteImport.update({
@@ -70,6 +78,11 @@ const PlansRoute = PlansRouteImport.update({
   path: '/plans',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortfolioRoute = PortfolioRouteImport.update({
+  id: '/portfolio',
+  path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProfileRoute = ProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
@@ -83,6 +96,11 @@ const RegisterRoute = RegisterRouteImport.update({
 const RiskCoachRoute = RiskCoachRouteImport.update({
   id: '/risk-coach',
   path: '/risk-coach',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScanHistoryRoute = ScanHistoryRouteImport.update({
+  id: '/scan-history',
+  path: '/scan-history',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SettingsRoute = SettingsRouteImport.update({
@@ -104,6 +122,7 @@ const WatchlistRoute = WatchlistRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/alerts-brokers': typeof AlertsBrokersRoute
+  '/analysis': typeof AnalysisRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/journal': typeof JournalRoute
@@ -111,9 +130,11 @@ export interface FileRoutesByFullPath {
   '/paper-trading': typeof PaperTradingRoute
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
+  '/portfolio': typeof PortfolioRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/risk-coach': typeof RiskCoachRoute
+  '/scan-history': typeof ScanHistoryRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
   '/watchlist': typeof WatchlistRoute
@@ -121,6 +142,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/alerts-brokers': typeof AlertsBrokersRoute
+  '/analysis': typeof AnalysisRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/journal': typeof JournalRoute
@@ -128,9 +150,11 @@ export interface FileRoutesByTo {
   '/paper-trading': typeof PaperTradingRoute
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
+  '/portfolio': typeof PortfolioRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/risk-coach': typeof RiskCoachRoute
+  '/scan-history': typeof ScanHistoryRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
   '/watchlist': typeof WatchlistRoute
@@ -139,6 +163,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/alerts-brokers': typeof AlertsBrokersRoute
+  '/analysis': typeof AnalysisRoute
   '/dashboard': typeof DashboardRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/journal': typeof JournalRoute
@@ -146,9 +171,11 @@ export interface FileRoutesById {
   '/paper-trading': typeof PaperTradingRoute
   '/performance': typeof PerformanceRoute
   '/plans': typeof PlansRoute
+  '/portfolio': typeof PortfolioRoute
   '/profile': typeof ProfileRoute
   '/register': typeof RegisterRoute
   '/risk-coach': typeof RiskCoachRoute
+  '/scan-history': typeof ScanHistoryRoute
   '/settings': typeof SettingsRoute
   '/signals': typeof SignalsRoute
   '/watchlist': typeof WatchlistRoute
@@ -158,6 +185,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/alerts-brokers'
+    | '/analysis'
     | '/dashboard'
     | '/forgot-password'
     | '/journal'
@@ -165,9 +193,11 @@ export interface FileRouteTypes {
     | '/paper-trading'
     | '/performance'
     | '/plans'
+    | '/portfolio'
     | '/profile'
     | '/register'
     | '/risk-coach'
+    | '/scan-history'
     | '/settings'
     | '/signals'
     | '/watchlist'
@@ -175,6 +205,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/alerts-brokers'
+    | '/analysis'
     | '/dashboard'
     | '/forgot-password'
     | '/journal'
@@ -182,9 +213,11 @@ export interface FileRouteTypes {
     | '/paper-trading'
     | '/performance'
     | '/plans'
+    | '/portfolio'
     | '/profile'
     | '/register'
     | '/risk-coach'
+    | '/scan-history'
     | '/settings'
     | '/signals'
     | '/watchlist'
@@ -192,6 +225,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/alerts-brokers'
+    | '/analysis'
     | '/dashboard'
     | '/forgot-password'
     | '/journal'
@@ -199,9 +233,11 @@ export interface FileRouteTypes {
     | '/paper-trading'
     | '/performance'
     | '/plans'
+    | '/portfolio'
     | '/profile'
     | '/register'
     | '/risk-coach'
+    | '/scan-history'
     | '/settings'
     | '/signals'
     | '/watchlist'
@@ -210,6 +246,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AlertsBrokersRoute: typeof AlertsBrokersRoute
+  AnalysisRoute: typeof AnalysisRoute
   DashboardRoute: typeof DashboardRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   JournalRoute: typeof JournalRoute
@@ -217,9 +254,11 @@ export interface RootRouteChildren {
   PaperTradingRoute: typeof PaperTradingRoute
   PerformanceRoute: typeof PerformanceRoute
   PlansRoute: typeof PlansRoute
+  PortfolioRoute: typeof PortfolioRoute
   ProfileRoute: typeof ProfileRoute
   RegisterRoute: typeof RegisterRoute
   RiskCoachRoute: typeof RiskCoachRoute
+  ScanHistoryRoute: typeof ScanHistoryRoute
   SettingsRoute: typeof SettingsRoute
   SignalsRoute: typeof SignalsRoute
   WatchlistRoute: typeof WatchlistRoute
@@ -239,6 +278,13 @@ declare module '@tanstack/react-router' {
       path: '/alerts-brokers'
       fullPath: '/alerts-brokers'
       preLoaderRoute: typeof AlertsBrokersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/analysis': {
+      id: '/analysis'
+      path: '/analysis'
+      fullPath: '/analysis'
+      preLoaderRoute: typeof AnalysisRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard': {
@@ -290,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PlansRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portfolio': {
+      id: '/portfolio'
+      path: '/portfolio'
+      fullPath: '/portfolio'
+      preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/profile': {
       id: '/profile'
       path: '/profile'
@@ -309,6 +362,13 @@ declare module '@tanstack/react-router' {
       path: '/risk-coach'
       fullPath: '/risk-coach'
       preLoaderRoute: typeof RiskCoachRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scan-history': {
+      id: '/scan-history'
+      path: '/scan-history'
+      fullPath: '/scan-history'
+      preLoaderRoute: typeof ScanHistoryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/settings': {
@@ -338,6 +398,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlertsBrokersRoute: AlertsBrokersRoute,
+  AnalysisRoute: AnalysisRoute,
   DashboardRoute: DashboardRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   JournalRoute: JournalRoute,
@@ -345,9 +406,11 @@ const rootRouteChildren: RootRouteChildren = {
   PaperTradingRoute: PaperTradingRoute,
   PerformanceRoute: PerformanceRoute,
   PlansRoute: PlansRoute,
+  PortfolioRoute: PortfolioRoute,
   ProfileRoute: ProfileRoute,
   RegisterRoute: RegisterRoute,
   RiskCoachRoute: RiskCoachRoute,
+  ScanHistoryRoute: ScanHistoryRoute,
   SettingsRoute: SettingsRoute,
   SignalsRoute: SignalsRoute,
   WatchlistRoute: WatchlistRoute,
